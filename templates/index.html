@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Speed Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Speed Calculator</h1>
+        <p>Calculate Speed Using Distance and Time</p>
+
+        <form action="/calculate" method="POST">
+
+            <label>Enter Distance (KM)</label>
+            <input type="number" name="distance"
+                   step="any" min="0" required>
+
+            <label>Enter Time (Hours)</label>
+            <input type="number" name="time"
+                   step="any" min="0.000001" required>
+
+            <button type="submit">Calculate Speed</button>
+
+        </form>
+
+        {% if speed is not none %}
+            <div class="result">
+                <h2>Your Calculated Speed</h2>
+                <h1>{{ speed }} KM/H</h1>
+            </div>
+        {% endif %}
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
